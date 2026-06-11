@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIPE 2027 — Antoine PONS</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #09090b;
+    --bg2:      #0f1014;
+    --bg3:      #141418;
+    --border:   #1c1f26;
+    --border2:  #252830;
+    --green:    #7ec8a4;
+    --green-dim:#3a6b52;
+    --green-bg: #0d1f17;
+    --text:     #e2ddd6;
+    --text-mid: #9098a8;
+    --text-dim: #4a5060;
+    --red:      #c05050;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Space Grotesk', sans-serif;
+    --serif:    'Lora', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── BARRE DE NAVIGATION ─────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 58px;
+    border-bottom: 1px solid var(--border);
+    background: #09090bdd;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo {
+    width: 30px; height: 30px;
+    border: 1.5px solid var(--green);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-sep { color: var(--text-dim); font-size: 13px; }
+
+  .nav-title {
+    font-size: 12px;
+    color: var(--text-mid);
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: color 0.15s, background 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--bg3);
+  }
+
+  .nav-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid var(--green-dim);
+    background: var(--green-bg);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  /* ── HERO ──────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 58px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* grille de fond */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* vignette verte en haut à droite */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #7ec8a415 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .eyebrow-line {
+    width: 28px; height: 1px;
+    background: var(--green);
+  }
+
+  .eyebrow-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .hero-h1 {
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-style: italic;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  /* thème de l'année */
+  .theme-block {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 44px;
+    max-width: 420px;
+  }
+
+  .theme-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .theme-keywords {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .theme-kw {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .theme-kw::after {
+    content: '·';
+    color: var(--green);
+    margin-left: 8px;
+  }
+
+  .theme-kw:last-child::after { display: none; }
+
+  /* infos auteur */
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .author-meta {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+
+  /* ── HERO DROITE — mosaïque photos ───────────────── */
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    padding: 58px 0 0 0;
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+  }
+
+  .photo-slot {
+    position: relative;
+    background: var(--bg2);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+
+  /* placeholder jaune */
+  .photo-slot-inner {
+    width: 70%;
+    aspect-ratio: 4/3;
+    background: #d4a82020;
+    border: 1.5px dashed #d4a82060;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #d4a820;
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .photo-slot-inner svg { opacity: 0.5; }
+
+  .photo-slot:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .photo-slot:first-child .photo-slot-inner {
+    aspect-ratio: 3/4;
+    width: 65%;
+  }
+
+  .photo-label {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: #09090baa;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* ── BIENVENUE ────────────────────────────────────── */
+  .welcome-section {
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  .welcome-h2 {
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .welcome-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-mid);
+    font-family: var(--serif);
+  }
+
+  .welcome-body p + p { margin-top: 14px; }
+
+  .welcome-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* grande photo portrait */
+  .portrait-slot {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portrait-placeholder {
+    width: 70%;
+    aspect-ratio: 3/4;
+    background: #d4a82018;
+    border: 1.5px dashed #d4a82060;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #d4a820;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 16px;
+  }
+
+  /* ── RUBRIQUES ────────────────────────────────────── */
+  .sections-block {
+    padding: 0 80px 100px;
+    border-top: 1px solid var(--border);
+    padding-top: 80px;
+  }
+
+  .sections-header {
+    margin-bottom: 48px;
+  }
+
+  .sections-h2 {
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .sections-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .section-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+
+  .section-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+    transform: translateY(-2px);
+  }
+
+  .section-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-number {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .card-arrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    transition: color 0.15s, gap 0.15s;
+  }
+
+  .section-card:hover .card-arrow {
+    color: var(--green);
+    gap: 10px;
+  }
+
+  /* carte large (diaporama) */
+  .section-card.wide {
+    grid-column: 1 / 3;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 36px;
+  }
+
+  .wide-left { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+  .wide-preview {
+    width: 220px;
+    aspect-ratio: 16/9;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* mini preview diaporama */
+  .slide-mini {
+    width: 100%; height: 100%;
+    background: #0a1510;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+  }
+
+  .slide-mini-title {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .slide-mini-line {
+    width: 60%;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .slide-mini-sub {
+    font-family: var(--mono);
+    font-size: 7px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+  }
+
+  .footer-left strong {
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  .footer-right {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-align: right;
+  }
+
+  /* ── SCROLL INDICATOR ───────────────────────────── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    animation: fadeUpDown 2s ease-in-out infinite;
+  }
+
+  .scroll-hint svg { opacity: 0.4; }
+
+  @keyframes fadeUpDown {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.8; transform: translateX(-50%) translateY(4px); }
+  }
+
+  /* ── ONDELETTE DÉCO (dessin SVG animé en fond) ─── */
+  .wave-deco {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 32px; }
+    .hero-right { display: none; }
+    .welcome-section { grid-template-columns: 1fr; padding: 60px 32px; gap: 40px; }
+    .sections-block { padding: 60px 32px; }
+    .sections-grid { grid-template-columns: 1fr; }
+    .section-card.wide { grid-column: 1; flex-direction: column; }
+    .wide-preview { width: 100%; }
+    nav { padding: 0 20px; }
+    .nav-title { display: none; }
+    footer { padding: 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo">
+      <svg width="16" height="16" viewBox="0 0 20 16" fill="none">
+        <path d="M1 12 Q4 4 7 8 Q10 12 13 5 Q16 -1 19 4" stroke="#7ec8a4" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="nav-name">Antoine Pons</span>
+    <span class="nav-sep">/</span>
+    <span class="nav-title">TIPE 2027</span>
+  </div>
+  <div class="nav-right">
+    <a href="#rubriques" class="nav-link">Rubriques</a>
+    <a href="#bienvenue" class="nav-link">À propos</a>
+    <span class="nav-badge">TIPE 2027</span>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────── -->
+<section class="hero" id="top">
+
+  <div class="hero-left">
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Épreuve du TIPE · Candidat n° 18405</span>
+    </div>
+
+    <h1 class="hero-h1">
+      Débruitage<br>
+      d'images médicales<br>
+      par <em>ondelettes de Haar</em>
+    </h1>
+
+    <p class="hero-sub">
+      Transformée en ondelettes discrète, seuillage de Donoho–Johnstone,
+      et comparaison avec la transformée de Fourier — implémentée en Python,
+      sans bibliothèque de traitement du signal.
+    </p>
+
+    <div class="theme-block">
+      <span class="theme-label">Thème de l'année</span>
+      <div class="theme-keywords">
+        <span class="theme-kw">Sobriété</span>
+        <span class="theme-kw">Efficacité</span>
+        <span class="theme-kw">Optimisation</span>
+      </div>
+    </div>
+
+    <div class="author-row">
+      <div class="author-avatar">
+        <!-- remplacer par <img src="photo.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div>
+        <div class="author-name">Antoine Pons</div>
+        <div class="author-meta">MP* · Lycée Fénelon, Paris 6e</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mosaïque photos -->
+  <div class="hero-right">
+
+    <div class="photo-slot">
+      <div class="photo-slot-inner">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        Photo portrait<br>à placer ici
+      </div>
+      <span class="photo-label">portrait</span>
+    </div>
+
+    <div class="photo-slot">
+      <div class="photo-slot-inner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        Photo avec<br>appareil médical
+      </div>
+      <span class="photo-label">IRM / scanner</span>
+    </div>
+
+    <div class="photo-slot">
+      <div class="photo-slot-inner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        Photo à placer<br>ici
+      </div>
+      <span class="photo-label">labo / terrain</span>
+    </div>
+
+  </div>
+
+  <!-- scroll hint -->
+  <div class="scroll-hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    défiler
+  </div>
+
+  <!-- vague décorative de fond -->
+  <div class="wave-deco">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width:100%;height:100%">
+      <path d="M0 60 Q150 20 300 60 Q450 100 600 60 Q750 20 900 60 Q1050 100 1200 60" stroke="#7ec8a4" stroke-width="2" fill="none"/>
+      <path d="M0 80 Q200 40 400 80 Q600 120 800 80 Q1000 40 1200 80" stroke="#7ec8a4" stroke-width="1" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+</section>
+
+<!-- ── BIENVENUE ─────────────────────────────────────── -->
+<section class="welcome-section" id="bienvenue">
+
+  <div class="welcome-left">
+    <div class="section-eyebrow">Bienvenue</div>
+    <h2 class="welcome-h2">
+      Un site conçu pour<br>accompagner la présentation
+    </h2>
+    <div class="welcome-body">
+      <p>
+        Ce site a été conçu dans le cadre de l'épreuve du <strong style="color:var(--text); font-style:normal">TIPE 2027</strong>
+        (Travail d'Initiative Personnelle Encadré). Il est mis à disposition du jury
+        afin de compléter la présentation orale.
+      </p>
+      <p>
+        Vous y trouverez le diaporama complet, une interface interactive de débruitage
+        par ondelettes de Haar, une galerie de photos, un retour historique sur la
+        naissance des ondelettes, ainsi qu'une rubrique personnelle sur les MAV
+        (malformations artério-veineuses).
+      </p>
+      <p>
+        Ce travail s'inscrit dans le thème de l'année : <em>sobriété, efficacité,
+        optimisation</em> — des exigences qui guident à la fois la démarche scientifique
+        et l'implémentation algorithmique présentées ici.
+      </p>
+    </div>
+  </div>
+
+  <div class="welcome-right">
+    <div class="portrait-slot">
+      <div class="portrait-placeholder">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        Grande photo<br>à placer ici<br>
+        <span style="font-size:9px; opacity:0.6; margin-top:4px">(portrait ou appareil médical)</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── RUBRIQUES ────────────────────────────────────── -->
+<section class="sections-block" id="rubriques">
+
+  <div class="sections-header">
+    <div class="section-eyebrow">Navigation</div>
+    <h2 class="sections-h2">Les rubriques du site</h2>
+    <p class="sections-sub">cinq entrées · cliquez pour accéder à chaque section</p>
+  </div>
+
+  <div class="sections-grid">
+
+    <!-- Diaporama (carte large) -->
+    <div class="section-card wide" onclick="alert('Rubrique Diaporama — à venir')">
+      <div class="wide-left">
+        <div class="card-number">Rubrique 01</div>
+        <div class="card-title">Diaporama de présentation</div>
+        <div class="card-desc">
+          L'intégralité du diaporama TIPE, consultable slide par slide.
+          Avec les preuves mathématiques en annexe, les figures et les résultats
+          de l'implémentation Python.
+        </div>
+        <div class="card-arrow">
+          Consulter le diaporama
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+      <div class="wide-preview">
+        <div class="slide-mini">
+          <div class="slide-mini-title">Débruitage d'images médicales par transformée en ondelettes</div>
+          <div class="slide-mini-line"></div>
+          <div class="slide-mini-sub">TIPE 2027 · Antoine Pons · 18405</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Débruitage interactif -->
+    <div class="section-card" onclick="alert('Rubrique Débruitage — à venir')">
+      <div class="card-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ec8a4" stroke-width="1.5"><path d="M3 12 Q6 6 9 9 Q12 12 15 7 Q18 2 21 5"/><rect x="3" y="16" width="18" height="4" rx="1" opacity="0.4"/></svg>
+      </div>
+      <div class="card-number">Rubrique 02</div>
+      <div class="card-title">Débruitage interactif par ondelettes</div>
+      <div class="card-desc">
+        Chargez votre propre image, ajustez le niveau de bruit et les paramètres
+        de seuillage, et observez la DWT de Haar en temps réel.
+      </div>
+      <div class="card-arrow">
+        Lancer l'outil
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <!-- Galerie -->
+    <div class="section-card" onclick="alert('Rubrique Galerie — à venir')">
+      <div class="card-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ec8a4" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      </div>
+      <div class="card-number">Rubrique 03</div>
+      <div class="card-title">Galerie de photos</div>
+      <div class="card-desc">
+        Photos prises lors du projet — appareils médicaux, manipulations,
+        rencontres avec les chercheurs et les praticiens.
+      </div>
+      <div class="card-arrow">
+        Voir la galerie
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <!-- Histoire des ondelettes -->
+    <div class="section-card" onclick="alert('Rubrique Histoire — à venir')">
+      <div class="card-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ec8a4" stroke-width="1.5"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <div class="card-number">Rubrique 04</div>
+      <div class="card-title">Histoire des ondelettes</div>
+      <div class="card-desc">
+        De Haar (1909) à Daubechies et Mallat — la genèse d'un outil
+        mathématique qui a révolutionné le traitement du signal.
+      </div>
+      <div class="card-arrow">
+        Lire l'histoire
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <!-- MAV -->
+    <div class="section-card" onclick="alert('Rubrique MAV — à venir')">
+      <div class="card-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ec8a4" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="card-number">Rubrique 05</div>
+      <div class="card-title">Qu'est-ce qu'une MAV&nbsp;?</div>
+      <div class="card-desc">
+        Malformation artério-veineuse cérébrale — contexte médical,
+        diagnostic par imagerie, et lien avec les techniques de débruitage.
+      </div>
+      <div class="card-arrow">
+        Découvrir
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────── -->
+<footer>
+  <div class="footer-left">
+    <strong>Antoine Pons</strong> · Candidat n° 18405<br>
+    MP* · Lycée Fénelon, Paris 6e · Épreuve du TIPE 2027
+  </div>
+  <div class="footer-right">
+    Thème de l'année<br>
+    Sobriété · Efficacité · Optimisation
+  </div>
+</footer>
+
+</body>
+</html>
